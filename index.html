@@ -88,7 +88,7 @@
 
   <iframe src="./FloatyBird/floaty_bird.html" title="Floaty Bird"></iframe>
 
-  <div id="console">
+  <div id="console" class="collapsed">
     <div id="console-header">console</div>
     <div id="console-body"></div>
   </div>
@@ -102,10 +102,12 @@
   (function () {
     const iframe = document.querySelector('iframe');
     const box = document.getElementById('console');
+    const header = document.getElementById('console-header');
     const body = document.getElementById('console-body');
     const maxLines = 200;
+    let count = 0;
 
-    document.getElementById('console-header').addEventListener('click', function () {
+    header.addEventListener('click', function () {
       box.classList.toggle('collapsed');
     });
 
@@ -122,6 +124,8 @@
       while (body.childElementCount > maxLines) {
         body.removeChild(body.firstChild);
       }
+      count += 1;
+      header.textContent = 'console (' + count + ')';
       if (atBottom) body.scrollTop = body.scrollHeight;
     });
   })();
