@@ -109,6 +109,9 @@
 
     header.addEventListener('click', function () {
       box.classList.toggle('collapsed');
+      if (!box.classList.contains('collapsed')) {
+        body.scrollTop = body.scrollHeight;
+      }
     });
 
     window.addEventListener('message', function (event) {
